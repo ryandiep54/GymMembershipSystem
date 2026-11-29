@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Our Gym</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Our Gym!</h1>
+
+        <p>
+            Manage your gym membership,
+            view your account, and book
+            personal training sessions.
+        </p>
+
+        <a href="{{ url_for('register') }}">
+            <button>Create Account</button>
+        </a>
+
+        <a href="{{ url_for('login') }}">
+            <button>Member Login</button>
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Member Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Member Dashboard</h1>
+
+        <h2>Welcome, {{ member_name }}!</h2>
+
+        <p>Welcome to your gym membership account.</p>
+
+        <div class="dashboard-section">
+
+            <h3>My Membership</h3>
+
+            {% if membership %}
+
+                <p><strong>Membership Plan:</strong>
+                    {{ membership[1] }}</p>
+
+                <p><strong>Start Date:</strong>
+                    {{ membership[2] }}</p>
+
+                <p><strong>Expiration Date:</strong>
+                    {{ membership[3] }}</p>
+
+                <p><strong>Status:</strong>
+
+                    {% if membership[4] == "Active" %}
+
+                        <span class="active-status">
+                            Active
+                        </span>
+
+                    {% elif membership[4] == "Expired" %}
+
+                        <span class="expired-status">
+                            Expired
+                        </span>
+
+                    {% else %}
+
+                        <span class="expired-status">
+                            Cancelled
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+            {% else %}
+
+                <p>You currently do not have a membership.</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="dashboard-section">
+
+            <h3>Personal Training</h3>
+
+            <p>View available trainers and book appointments.</p>
+
+        </div>
+
+        <div class="dashboard-section">
+
+            <h3>My Bookings</h3>
+
+            <p>Your upcoming appointments will appear here.</p>
+
+        </div>
+
+        <a href="{{ url_for('logout') }}">Log Out</a>
+
+    </div>
+
+</body>
+
+</html>
